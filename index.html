@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,64 +8,53 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+  <canvas id="portrait" aria-label="Animated ASCII portrait"></canvas>
 
-  <!-- Shown only when no photo is embedded yet -->
   <div id="welcome" hidden>
     <h1>Animated ASCII Portrait</h1>
-    <p>Turn any photo into a living, breathing portrait made of characters.<br />
-       Your photo stays on your computer: nothing is uploaded.</p>
-    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
-    <p class="small">or drop one anywhere on this page</p>
+    <p>Turn any photo into a living portrait.</p>
   </div>
 
   <div id="toast" hidden></div>
 
   <script src="portrait.js"></script>
-  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="animated-ascii.js"></script>
- 
-<!-- Background Music -->
-<audio id="music" loop preload="auto">
+
+  <!-- Background Music -->
+  <audio id="music" loop preload="auto">
     <source src="./music.mp3" type="audio/mpeg">
-</audio>
+  </audio>
 
-<!-- Music Button -->
-<button id="musicBtn" onclick="toggleMusic()">
+  <button id="musicBtn" onclick="toggleMusic()">
     🎵 Play Music
-</button>
+  </button>
 
-<script>
-const music = document.getElementById("music");
-const btn = document.getElementById("musicBtn");
+  <script>
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
 
-// Play and pause music
-async function toggleMusic() {
-    if (music.paused) {
+    async function toggleMusic() {
+      if (music.paused) {
         try {
-            await music.play();
-            btn.textContent = "⏸ Pause Music";
+          await music.play();
+          btn.textContent = "⏸ Pause Music";
         } catch (error) {
-            btn.textContent = "🎵 Play Music";
+          btn.textContent = "🎵 Play Music";
         }
-    } else {
+      } else {
         music.pause();
         btn.textContent = "🎵 Play Music";
+      }
     }
-}
 
-// Try autoplay when website opens
-window.addEventListener("load", () => {
-    music.play()
-        .then(() => {
-            btn.textContent = "⏸ Pause Music";
-        })
-        .catch(() => {
-            btn.textContent = "🎵 Play Music";
-        });
-});
-</script>
-</script>
+    window.addEventListener("load", () => {
+      music.play().then(() => {
+        btn.textContent = "⏸ Pause Music";
+      }).catch(() => {
+        btn.textContent = "🎵 Play Music";
+      });
+    });
+  </script>
 </body>
 </html>
