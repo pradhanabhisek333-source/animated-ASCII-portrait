@@ -422,7 +422,7 @@ function build() {
   // ---------- Draw one frame ----------
   function frame(now) {
     requestAnimationFrame(frame);
-    const W = window.innerWidth, H = window.innerHeight;
+    const { W, H } = getCanvasLayout();
     const t = (now - startTime) / 1000;
     const motion = calib && !calib.done ? 0 : reduceMotion ? 0.2 : 1;   // hold still during set-up
     const dark = theme === "dark";
@@ -768,16 +768,37 @@ function build() {
     if (!mouse.active && mouse.presence < 0.05) { mouse.sx = x; mouse.sy = y; }  // no swoop in from far away
     mouse.x = x; mouse.y = y; mouse.active = true;
   };
-  window.addEventListener("pointermove", (e) => setMouse(e.clientX, e.clientY));
-  document.addEventListener("pointerleave", () => { mouse.active = false; });
-  window.addEventListener("blur", () => { mouse.active = false; });
-  window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
-    if (calib && calib.done) { calib = null; showToast(""); return; }
-    if (calib) { calibClick(e.clientX, e.clientY); return; }
-    setMouse(e.clientX, e.clientY);
-    ripples.push({ x: e.clientX, y: e.clientY, t: (performance.now() - startTime) / 1000 });
+window.addEventListener("pointermove", (e) => {
+  const [x, y] = screenToCanvas(e.clientX, e.clientY);
+  setMouse(x, y);
+});
+
+document.addEventListener("pointerleave", () => {
+  mouse.active = false;
+});
+
+window.addEventListener("blur", () => {
+  mouse.active = false;
+});
+
+window.addEventListener("pointerdown", (e) => {
+  if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
+  if (calib && calib.done) { calib = null; showToast(""); return; }
+
+  const [x, y] = screenToCanvas(e.clientX, e.clientY);
+
+  if (calib) {
+    calibClick(x, y);
+    return;
+  }
+
+  setMouse(x, y);
+  ripples.push({
+    x,
+    y,
+    t: (performance.now() - startTime) / 1000
   });
+});
   window.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
     if (k === "t") { theme = theme === "dark" ? "paper" : "dark"; localStorage.setItem("ascii-theme", theme); applyTheme(); }
