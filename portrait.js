@@ -26,4 +26,4 @@ window.PORTRAIT_SETTINGS = {
   fingers: []
 };
 
-window.PORTRAIT_SRC = "";   // filled in by my-portrait.js (your photo stays on your computer)
+window.PORTRAIT_SRC = "./portrait.jpg";   // filled in by my-portrait.js (your photo stays on your computer)
