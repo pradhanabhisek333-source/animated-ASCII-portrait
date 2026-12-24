@@ -24,19 +24,47 @@
   <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="animated-ascii.js"></script>
-  <audio id="music" loop>
-  <source src="music.mp3" type="audio/mpeg">
+ 
+<!-- Background Music -->
+<audio id="music" loop preload="auto">
+    <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicBtn" onclick="playMusic()">🎵 Play Music</button>
+<!-- Music Button -->
+<button id="musicBtn" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
 
 <script>
 const music = document.getElementById("music");
+const btn = document.getElementById("musicBtn");
 
-function playMusic() {
-  music.play();
-  document.getElementById("musicBtn").textContent = "⏸ Pause Music";
+// Play and pause music
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            await music.play();
+            btn.textContent = "⏸ Pause Music";
+        } catch (error) {
+            btn.textContent = "🎵 Play Music";
+        }
+    } else {
+        music.pause();
+        btn.textContent = "🎵 Play Music";
+    }
 }
+
+// Try autoplay when website opens
+window.addEventListener("load", () => {
+    music.play()
+        .then(() => {
+            btn.textContent = "⏸ Pause Music";
+        })
+        .catch(() => {
+            btn.textContent = "🎵 Play Music";
+        });
+});
+</script>
 </script>
 </body>
 </html>
