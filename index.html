@@ -24,5 +24,19 @@
   <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
   <script src="my-portrait.js" onerror="this.remove()"></script>
   <script src="animated-ascii.js"></script>
+  <audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="playMusic()">🎵 Play Music</button>
+
+<script>
+const music = document.getElementById("music");
+
+function playMusic() {
+  music.play();
+  document.getElementById("musicBtn").textContent = "⏸ Pause Music";
+}
+</script>
 </body>
 </html>
