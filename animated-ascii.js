@@ -68,11 +68,54 @@
   };
 
   // ---------- Layout: the portrait framed inside the window ----------
-  function build() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const W = window.innerWidth, H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+ function getCanvasLayout() {
+  const screenW = window.innerWidth;
+  const screenH = window.innerHeight;
+  const rotated = screenW > screenH && screenH <= 600;
+
+  return {
+    screenW,
+    screenH,
+    rotated,
+    W: rotated ? screenH : screenW,
+    H: rotated ? screenW : screenH
+  };
+}
+
+function screenToCanvas(x, y) {
+  const layout = getCanvasLayout();
+  return layout.rotated
+    ? [y, layout.screenW - x]
+    : [x, y];
+}
+
+function build() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const { screenW, screenH, rotated, W, H } = getCanvasLayout();
+
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + "px";
+  canvas.style.height = H + "px";
+
+  canvas.style.position = "fixed";
+  canvas.style.right = "auto";
+  canvas.style.bottom = "auto";
+
+  if (rotated) {
+    canvas.style.left = "50%";
+    canvas.style.top = "50%";
+    canvas.style.transform = "translate(-50%, -50%) rotate(90deg)";
+    canvas.style.transformOrigin = "center center";
+  } else {
+    canvas.style.left = "0";
+    canvas.style.top = "0";
+    canvas.style.transform = "none";
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stage = { x: 0, y: 0, w: W, h: H };
+  if (!image) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stage = { x: 0, y: 0, w: W, h: H };
     if (!image) return;
